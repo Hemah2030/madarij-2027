@@ -1,0 +1,27 @@
+{
+  "name": "madarij-2027",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "مَدَارِج ٢٠٢٧ — بلانر رقمي شخصي يعمل دون اتصال",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node scripts/build.mjs --serve",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/build.mjs --preview",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx tests/logic.test.ts",
+    "test:e2e": "node tests/e2e.mjs"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-icons": "5.7.0"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0",
+    "tsx": "4.23.12",
+    "typescript": "6.0.3"
+  }
+}
