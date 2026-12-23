@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { inflateRawSync } from 'node:zlib';
-(globalThis as any).__ARTIFACT__ = false; (globalThis as any).document = {}; (globalThis as any).addEventListener = () => {};
+(globalThis as any).__ARTIFACT__ = false; (globalThis as any).__OWNER__ = { first: '', full: '', bio: '', slogan: '', palette: 'sage', decks: [], seed: [] }; (globalThis as any).document = {}; (globalThis as any).addEventListener = () => {};
 const { add, addMonths, bounds, diff, findHijri, hijri, range, setHijri, weekNo } = await import('../src/lib/dates');
 const P = await import('../src/lib/progress'); const S = await import('../src/lib/store'); const F = await import('../src/lib/files'); const N = await import('../src/lib/num'); const Q = await import('../src/data/quran'); const { readBackup } = F;
 let n = 0; const t = (name: string, f: () => any) => Promise.resolve().then(f).then(() => { n++; console.log('✓', name); }).catch(e => { console.error('✗', name, '\n ', e.message); process.exitCode = 1; });

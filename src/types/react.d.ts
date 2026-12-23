@@ -33,3 +33,4 @@ declare module 'react/jsx-runtime' {
 declare module 'react-dom/client' { export function createRoot(e: Element): { render(n: any): void } }
 declare module 'react-icons/lu';
 declare const __ARTIFACT__: boolean;
+declare const __OWNER__: { first: string; full: string; bio: string; slogan: string; palette: string; decks: string[]; seed: [string, string, Record<string, any>][] };

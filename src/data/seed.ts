@@ -1,12 +1,6 @@
 import { all, replaceAll, snapshot, tombs, type Rec } from '../lib/store';
-/** البيانات الأولية مأخوذة من وصف عائشة نفسه، بلا أرقام أو إنجازات مفترضة. updatedAt=1 كي لا تتغلب على تعديلاتها عند المزامنة. */
-const R = (col: string, id: string, d: any): Rec => ({ ...d, col, id: 'seed-' + id, createdAt: 1, updatedAt: 1 });
-const S: Rec[] = [
-  R('qtracks', 'haram', { title: 'حلقة الحرم', kind: 'مراجعة', amount: 1, unit: 'جزء', order: 1 }), R('qtracks', 'sard', { title: 'حلقة السرد', kind: 'مراجعة', amount: 1, unit: 'حزب', order: 2 }), R('qtracks', 'ruh', { title: 'حلقة الروح', kind: 'مراجعة', amount: 1, unit: 'نصف حزب', order: 3 }),
-  R('qtracks', 'new', { title: 'الحفظ الجديد', kind: 'حفظ', unit: 'وجه', order: 4 }), R('qtracks', 'rev', { title: 'مراجعة المحفوظ', kind: 'مراجعة', unit: 'جزء', order: 5 }), R('qtracks', 'read', { title: 'التلاوة اليومية', kind: 'تلاوة', unit: 'وجه', order: 6 }),
-  R('books', 'umda', { title: 'عمدة الأحكام', author: 'الحافظ عبد الغني المقدسي', mode: 'مراجعة', unit: 'حديث', status: 'جارٍ', note: 'مراجعة الكتاب بعد إتمام حفظه' }), R('programs', 'sunna', { title: 'عليكم بسنتي', field: 'حديث', status: 'جارٍ' }),
-  R('projects', 'book', { title: 'كتاب «تعليم معزز بالذكاء الاصطناعي»', kind: 'تأليف ونشر', stage: 'تنفيذ', desc: 'تطوير الكتاب' }),
-];
+/** البيانات الأولية من owners/<الاسم>/owner.json. updatedAt=1 كي لا تتغلب على التعديلات عند المزامنة. */
+const S: Rec[] = __OWNER__.seed.map(([col, id, d]) => ({ ...d, col, id: 'seed-' + id, createdAt: 1, updatedAt: 1 }));
 export async function seed() { if (all().some(r => r.id === 'seeded') || tombs.size) return; const s = snapshot(); await replaceAll({ records: [...S, ...s.records, { id: 'seeded', col: 'doc', createdAt: 1, updatedAt: 1 }], tombs: s.tombs }); }
 export const WORSHIP = ['أذكار الصباح', 'أذكار المساء', 'السنن الرواتب', 'الوتر', 'قيام الليل', 'الصيام', 'الصدقة', 'الدعاء', 'الاستغفار', 'أعمال البر'];
 export const SEASON_IDEAS: Record<string, string[]> = {
